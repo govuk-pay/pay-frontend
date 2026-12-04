@@ -111,7 +111,7 @@ module.exports = {
     const md = _.get(charge, 'auth3dsData.md')
     const htmlOut = _.get(charge, 'auth3dsData.htmlOut')
     const worldpayChallengeJwt = _.get(charge, 'auth3dsData.worldpayChallengeJwt')
-    const threeDSReturnUrl = `${req.protocol}://${req.hostname}${paths.generateRoute('external.card.auth3dsRequiredIn', { chargeId: charge.id })}`
+    const threeDSReturnUrl = `${req.protocol}://${req.get('host')}${paths.generateRoute('external.card.auth3dsRequiredIn', { chargeId: charge.id })}`
 
     if (issuerUrl && paRequest) {
       const data = {
