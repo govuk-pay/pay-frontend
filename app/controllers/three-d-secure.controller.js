@@ -111,7 +111,11 @@ module.exports = {
     const md = _.get(charge, 'auth3dsData.md')
     const htmlOut = _.get(charge, 'auth3dsData.htmlOut')
     const worldpayChallengeJwt = _.get(charge, 'auth3dsData.worldpayChallengeJwt')
-    const threeDSReturnUrl = `${req.protocol}://${req.get('host')}${paths.generateRoute('external.card.auth3dsRequiredIn', { chargeId: charge.id })}`
+
+    // Keep port for local testing, strip internal container ports (e.g. :50003) in deployed environments
+    const isLocalhost = req.hostname === 'localhost' || req.hostname === '127.0.0.1'
+    const host = isLocalhost ? req.get('host') : req.hostname
+    const threeDSReturnUrl = `${req.protocol}://${host}${paths.generateRoute('external.card.auth3dsRequiredIn', { chargeId: charge.id })}`
 
     if (issuerUrl && paRequest) {
       const data = {
